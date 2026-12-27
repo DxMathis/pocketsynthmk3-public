@@ -1,0 +1,8 @@
+{
+  "name": "pocketsynth-mk3",
+  "productName": "PocketSynth MK3",
+  "version": "1.0.0",
+  "description": "Portables Akkordinstrument und Loopstudio",
+  "main": "main.cjs",
+  "private": true
+}

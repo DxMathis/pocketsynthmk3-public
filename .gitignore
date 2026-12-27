@@ -1,0 +1,10 @@
+node_modules/
+test-output/
+tests/results/
+*.wav
+*.mpkmini3
+*.pocketsynth.json
+*.env
+*.csv
+*.zip
+*.exe

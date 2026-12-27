@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'none';">
+  <title>PocketSynth MK3</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="engine.js"></script><script defer src="harmony.js"></script>
+  <script defer src="midi.js"></script><script defer src="sound-ui.js"></script>
+  <script defer src="studio.js"></script><script defer src="play.js"></script>
+</head>
+<body>
+<aside class="rail">
+  <div class="brand"><div class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div>PocketSynth<small>MK3</small></div></div>
+  <nav aria-label="Ansichten">
+    <span class="overline nav-group">INSTRUMENT</span>
+    <button class="nav current" data-page="play"><b>▦</b>Spielfeld</button>
+    <button class="nav" data-page="sound"><b>≋</b>Klanglabor</button>
+    <button class="nav" data-page="harmony"><b>♬</b>Spielweise</button>
+    <span class="overline nav-group second">SESSION</span>
+    <button class="nav" data-page="studio"><b>▥</b>Loopstudio</button>
+    <button class="nav" data-page="midi"><b>⌘</b>MIDI &amp; Audio</button>
+  </nav>
+  <div class="rail-bottom"><button id="tour">ⓘ &nbsp; Rundgang</button><button id="panic" title="Alle Töne aus (Esc)">■ &nbsp; Panic <kbd>Esc</kbd></button></div>
+</aside>
+<main>
+  <header class="mast"><div class="crumb">PocketSynth <span>/</span> <b id="crumb">Spielfeld</b></div>
+    <div class="system"><button id="midi-status" title="MIDI einrichten"><i class="led"></i><span>MIDI einrichten</span></button>
+    <button id="audio"><i class="led"></i><span>Audio starten</span></button></div></header>
+  <div class="content">
+    <div class="page-head"><div class="title-line"><h1 id="page-title">Spielfeld</h1><span class="unit">MK / 03</span></div>
+      <div class="mode-switch" aria-label="Spielbetrieb"><button id="free" class="selected">Frei spielen</button><button id="demo">▷ Demo anhören</button><button id="along">Mitspielen</button></div></div>
+    <section id="page-play" class="page">
+      <div class="display">
+        <div class="preset-display"><div class="overline"><i class="tiny-dot"></i> WERKSKLANG <span id="preset-index">01 / 50</span></div><button id="preset-title" title="Klanglabor öffnen">Welle</button><div class="preset-foot"><span id="key-display">A-Dur</span><span class="divider">/</span><button id="tempo-jump" title="Tempo im Loopstudio ändern">140 BPM</button></div></div>
+        <div class="scope-wrap"><canvas id="scope" aria-label="Klangprofil in Ruhe, Wellenform während der Wiedergabe"></canvas><div class="scope-label"><span id="scope-label">KLANGPROFIL</span><span>± 1.0</span></div></div>
+        <div class="chord-display"><div class="overline" id="chord-state">VORSCHAU · PAD 2</div><strong id="chord-name">Hm</strong><div id="chord-notes">H · D · Fis</div></div>
+        <div class="meter" aria-label="Ausgangspegel"><div id="meter-leds"></div><small>OUT</small></div>
+      </div>
+      <div class="playing-grid">
+        <section class="module pad-module">
+          <div class="module-head"><h2><i class="section-tick"></i>Spielpads</h2><div class="row"><button id="latch" aria-pressed="false" title="Klingenden Akkord für die Mausbedienung halten">Halten</button><div class="bank-toggle"><button id="bank-a" class="active">A</button><button id="bank-b">B</button></div></div></div>
+          <div class="pads" id="pads" aria-label="Akai-Pads"></div>
+          <div class="module-foot"><span class="pulse-icon">⌁</span><span id="hint">Halte Pad 2 und bewege den Stick nach rechts</span></div>
+        </section>
+        <section class="module stick-module"><div class="module-head"><h2><i class="section-tick"></i>Joystick</h2><span class="overline" id="stick-mode">AKKORD</span></div>
+          <div id="stick" tabindex="0" role="group" aria-label="Joystick, auch mit den Pfeiltasten bedienbar"><div class="ring"></div><div class="axis x"></div><div class="axis y"></div><div id="stick-labels"></div><div id="stick-cap"></div></div>
+          <div class="stick-foot"><span id="stick-value">Grundform</span><kbd>← ↑ ↓ →</kbd></div>
+        </section>
+      </div>
+      <section class="module macro-module"><div class="module-head"><h2><i class="section-tick"></i>Klangregler</h2><span class="overline" id="macro-scope">K1 — K8</span></div><div id="knobs"></div></section>
+      <section class="module loops-module"><div class="module-head"><h2><i class="section-tick"></i>Loopspuren</h2><button id="to-studio" class="text-btn">Loopstudio öffnen ↗</button></div><div id="tracks"></div></section>
+      <section class="module extended"><div class="module-head"><h2><i class="section-tick"></i>Melodietastatur</h2><span class="overline">25 TASTEN</span></div><div id="keyboard"></div></section>
+      <section class="module extended"><div class="module-head"><h2><i class="section-tick"></i>Welle vergleichen</h2></div><div class="compare"><div id="stages"></div><div class="ab"><button id="ab-a">A · Hm9</button><button id="ab-b">B · Fis-Moll7</button><button id="ab-off">■ Stopp</button></div></div></section>
+    </section>
+    <section id="page-sound" class="page" hidden><div id="sound-panel"></div></section>
+    <section id="page-harmony" class="page settings-panel" hidden><div id="harmony-panel"></div></section>
+    <section id="page-studio" class="page" hidden><div id="studio-panel"></div></section>
+    <section id="page-midi" class="page settings-panel" hidden><section class="subpanel"><h2>Audioausgabe</h2><div class="row"><button id="audio-settings">Audio aktivieren</button><select id="speaker" aria-label="Ausgabegerät"><option value="">Windows-Standardausgabe</option></select><button id="speakers">Ausgänge suchen</button></div><p id="audio-detail">Die erste Spielgeste aktiviert die Windows-Standardausgabe.</p></section><div id="midi-panel"></div></section>
+  </div>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="guide"><div class="overline">KURZER RUNDGANG</div><h2 id="tour-title"></h2><p id="tour-text"></p><div class="row"><button id="tour-close">Schließen</button><button id="tour-next" class="primary">Weiter →</button></div></dialog>
+</body></html>
